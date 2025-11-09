@@ -1,0 +1,632 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empowering the Nation - Skills Training</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(37, 99, 235, 0.8), rgba(30, 64, 175, 0.8)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%2334d399" width="1200" height="600"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: white;
+            color: #2563eb;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: #10b981;
+            color: white;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Courses Grid */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .course-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .course-card h3 {
+            color: #2563eb;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #10b981;
+            margin: 1rem 0;
+        }
+
+        .course-duration {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: #f3f4f6;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .stat-label {
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        /* Quote Sidebar */
+        .quote-sidebar {
+            position: fixed;
+            right: 0;
+            top: 80px;
+            width: 300px;
+            background: white;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+            padding: 2rem;
+            max-height: calc(100vh - 100px);
+            overflow-y: auto;
+            transform: translateX(100%);
+            transition: transform 0.3s;
+        }
+
+        .quote-sidebar.active {
+            transform: translateX(0);
+        }
+
+        .quote-toggle {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            background: #2563eb;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px 0 0 8px;
+            cursor: pointer;
+            z-index: 99;
+        }
+
+        .selected-course {
+            background: #f3f4f6;
+            padding: 0.5rem;
+            margin: 0.5rem 0;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .remove-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 0.25rem 0.5rem;
+            cursor: pointer;
+        }
+
+        .quote-total {
+            border-top: 2px solid #2563eb;
+            margin-top: 1rem;
+            padding-top: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e293b;
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1rem 0;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Page Sections */
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        .section-header {
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: #2563eb;
+            margin-bottom: 1rem;
+        }
+
+        /* Course Details */
+        .course-details {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .course-content ul {
+            list-style: none;
+            padding: 1rem 0;
+        }
+
+        .course-content li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .course-content li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #2563eb;
+                padding: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .quote-sidebar {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo"> Empowering the Nation</div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" onclick="showPage('courses')">Courses</a></li>
+                <li><a href="#" onclick="showPage('about')">About</a></li>
+                <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Quote Toggle Button -->
+    <div class="quote-toggle" onclick="toggleQuote()">
+         Quote (<span id="quoteCount">0</span>)
+    </div>
+
+    <!-- Quote Sidebar -->
+    <div class="quote-sidebar" id="quoteSidebar">
+        <h3>Your Quote</h3>
+        <div id="selectedCourses"></div>
+        <div class="quote-total">
+            <p><strong>Subtotal:</strong> R<span id="subtotal">0</span></p>
+            <p><strong>Discount:</strong> <span id="discountPercent">0</span>% (-R<span id="discountAmount">0</span>)</p>
+            <p style="font-size: 1.2rem; color: #2563eb;"><strong>Total:</strong> R<span id="total">0</span></p>
+            <button class="btn" onclick="submitQuote()" style="width: 100%; margin-top: 1rem;">Get Quote</button>
+        </div>
+    </div>
+
+    <!-- Home Page -->
+    <div id="home" class="page-section active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Upskilling Domestic Workers & Gardeners</h1>
+            <p>Building Careers, Empowering Lives</p>
+            <a href="#" onclick="showPage('courses')" class="btn">Browse Courses</a>
+            <a href="#" onclick="showPage('about')" class="btn btn-secondary">Our Story</a>
+        </section>
+
+        <!-- Featured Courses -->
+        <section class="container">
+            <div class="section-header">
+                <h2>Featured Courses</h2>
+                <p>Explore our most popular training programs</p>
+            </div>
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="course-icon"></div>
+                    <h3>First Aid</h3>
+                    <p class="course-duration">6-month program</p>
+                    <p class="course-price">R1500</p>
+                    <button class="btn" onclick="addToQuote('First Aid', 1500)">Add to Quote</button>
+                    <a href="#" onclick="showCourseDetail('firstaid')" class="btn btn-secondary">Learn More</a>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon"></div>
+                    <h3>Sewing</h3>
+                    <p class="course-duration">6-month program</p>
+                    <p class="course-price">R1500</p>
+                    <button class="btn" onclick="addToQuote('Sewing', 1500)">Add to Quote</button>
+                    <a href="#" onclick="showCourseDetail('sewing')" class="btn btn-secondary">Learn More</a>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon"></div>
+                    <h3>Landscaping</h3>
+                    <p class="course-duration">6-month program</p>
+                    <p class="course-price">R1500</p>
+                    <button class="btn" onclick="addToQuote('Landscaping', 1500)">Add to Quote</button>
+                    <a href="#" onclick="showCourseDetail('landscaping')" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Graduates</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">7</div>
+                    <div class="stat-label">Courses</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">96%</div>
+                    <div class="stat-label">Satisfaction</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Courses Page -->
+    <div id="courses" class="page-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>All Courses</h2>
+                <p>Choose from our comprehensive training programs</p>
+            </div>
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="course-icon"></div>
+                    <h3>First Aid</h3>
+                    <p class="course-duration">6-month program</p>
+                    <p class="course-price">R1500</p>
+                    <button class="btn" onclick="addToQuote('First Aid', 1500)">Add to Quote</button>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon"></div>
+                    <h3>Sewing</h3>
+                    <p class="course-duration">6-month program</p>
+                    <p class="course-price">R1500</p>
+                    <button class="btn" onclick="addToQuote('Sewing', 1500)">Add to Quote</button>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon"></div>
+                    <h3>Landscaping</h3>
+                    <p class="course-duration">6-month program</p>
+                    <p class="course-price">R1500</p>
+                    <button class="btn" onclick="addToQuote('Landscaping', 1500)">Add to Quote</button>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon"></div>
+                    <h3>Life Skills</h3>
+                    <p class="course-duration">6-month program</p>
+                    <p class="course-price">R1500</p>
+                    <button class="btn" onclick="addToQuote('Life Skills', 1500)">Add to Quote</button>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon"></div>
+                    <h3>Child Minding</h3>
+                    <p class="course-duration">6-week course</p>
+                    <p class="course-price">R750</p>
+                    <button class="btn" onclick="addToQuote('Child Minding', 750)">Add to Quote</button>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon"></div>
+                    <h3>Cooking</h3>
+                    <p class="course-duration">6-week course</p>
+                    <p class="course-price">R750</p>
+                    <button class="btn" onclick="addToQuote('Cooking', 750)">Add to Quote</button>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon"></div>
+                    <h3>Garden Maintenance</h3>
+                    <p class="course-duration">6-week course</p>
+                    <p class="course-price">R750</p>
+                    <button class="btn" onclick="addToQuote('Garden Maintenance', 750)">Add to Quote</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>About Us</h2>
+                <p>Empowering lives through skills development</p>
+            </div>
+            <div class="course-details">
+                <h3>Our Story</h3>
+                <p>Empowering the Nation was established in 2022 to offer courses in Johannesburg. We provide skills training for domestic workers and gardeners, helping them become more marketable and earn higher wages.</p>
+                <h3 style="margin-top: 2rem;">Our Mission</h3>
+                <p>To provide quality, affordable skills training that empowers domestic workers and gardeners to improve their employability and income potential.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Contact Us</h2>
+                <p>Get in touch with our team</p>
+            </div>
+            <div class="course-details">
+                <p><strong>Phone:</strong> (011) 123-4567</p>
+                <p><strong>Email:</strong> info@empoweringthenation.co.za</p>
+                <p><strong>Address:</strong> 123 Training Street, Johannesburg, 2000</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="logo"> Empowering the Nation</div>
+        <div class="footer-links">
+            <a href="#" onclick="showPage('about')">About</a>
+            <a href="#" onclick="showPage('courses')">Courses</a>
+            <a href="#" onclick="showPage('contact')">Contact</a>
+        </div>
+        <p>© 2024 Empowering the Nation. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Quote Management
+        let selectedCourses = [];
+
+        function showPage(pageName) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(pageName).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function toggleQuote() {
+            document.getElementById('quoteSidebar').classList.toggle('active');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        function addToQuote(courseName, price) {
+            if (selectedCourses.find(c => c.name === courseName)) {
+                alert('Course already added!');
+                return;
+            }
+            selectedCourses.push({ name: courseName, price: price });
+            updateQuote();
+            alert(courseName + ' added to quote!');
+        }
+
+        function removeFromQuote(courseName) {
+            selectedCourses = selectedCourses.filter(c => c.name !== courseName);
+            updateQuote();
+        }
+
+        function updateQuote() {
+            const coursesDiv = document.getElementById('selectedCourses');
+            coursesDiv.innerHTML = '';
+
+            if (selectedCourses.length === 0) {
+                coursesDiv.innerHTML = '<p style="color: #666;">No courses selected</p>';
+            } else {
+                selectedCourses.forEach(course => {
+                    coursesDiv.innerHTML += `
+                        <div class="selected-course">
+                            <span>${course.name} (R${course.price})</span>
+                            <button class="remove-btn" onclick="removeFromQuote('${course.name}')">✕</button>
+                        </div>
+                    `;
+                });
+            }
+
+            // Calculate totals
+            const subtotal = selectedCourses.reduce((sum, course) => sum + course.price, 0);
+            let discountPercent = 0;
+
+            if (selectedCourses.length >= 4) discountPercent = 15;
+            else if (selectedCourses.length === 3) discountPercent = 10;
+            else if (selectedCourses.length === 2) discountPercent = 5;
+
+            const discountAmount = Math.round(subtotal * discountPercent / 100);
+            const total = subtotal - discountAmount;
+
+            document.getElementById('quoteCount').textContent = selectedCourses.length;
+            document.getElementById('subtotal').textContent = subtotal;
+            document.getElementById('discountPercent').textContent = discountPercent;
+            document.getElementById('discountAmount').textContent = discountAmount;
+            document.getElementById('total').textContent = total;
+        }
+
+        function submitQuote() {
+            if (selectedCourses.length === 0) {
+                alert('Please add at least one course to your quote!');
+                return;
+            }
+            alert('Thank you! Your quote request has been submitted. Reference: ETN-2024-' + Math.floor(Math.random() * 9999));
+        }
+
+        // Initialize
+        updateQuote();
+    </script>
+</body>
+</html>
